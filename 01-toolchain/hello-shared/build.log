@@ -1,0 +1,12 @@
+CROSS_COMPILE=aarch64-linux-gnu-
+aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+rm -f hello libmessage.so main.o message.o
+aarch64-linux-gnu-gcc  -O2 -g -Wall -Wextra -Wpedantic -c -o main.o main.c
+aarch64-linux-gnu-gcc  -O2 -g -Wall -Wextra -Wpedantic -fPIC -c -o message.o message.c
+aarch64-linux-gnu-gcc  -shared -Wl,-soname,libmessage.so -o libmessage.so message.o 
+aarch64-linux-gnu-gcc  -o hello main.o -L. -lmessage -Wl,-rpath,'$ORIGIN' 
+Build exit status: 0
