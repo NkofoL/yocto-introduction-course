@@ -1,0 +1,16 @@
+1. NEEDED entry in hello
+
+
+readelf -d hello | grep NEEDED
+ 0x0000000000000001 (NEEDED)             Shared library: [libmessage.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+
+2. Where print_message is undefined vs. defined
+
+
+readelf --dyn-syms hello | grep print_message # UND
+     6: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND print_message
+
+
+readelf --dyn-syms libmessage.so | grep print_message # defined
+     8: 00000000000005e0    12 FUNC    GLOBAL DEFAULT   11 print_message
